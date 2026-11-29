@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мой первый проект</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #111827;
+      color: #f9fafb;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      width: min(100%, 420px);
+      padding: 40px 24px;
+      text-align: center;
+      background: #1f2937;
+      border: 1px solid #374151;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px #0005;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.7rem, 6vw, 2.2rem);
+    }
+
+    p {
+      margin: 0 0 28px;
+      color: #d1d5db;
+      font-size: 1.1rem;
+    }
+
+    #count {
+      color: #fb7185;
+      font-weight: bold;
+      font-variant-numeric: tabular-nums;
+    }
+
+    button {
+      padding: 14px 28px;
+      border: 0;
+      border-radius: 12px;
+      background: #f43f5e;
+      color: white;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    button:hover {
+      background: #e11d48;
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:focus-visible {
+      outline: 3px solid #fda4af;
+      outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      button {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Мой первый проект</h1>
+    <p>Нажатий: <span id="count" aria-live="polite">0</span></p>
+    <button id="countButton" type="button">Нажми меня</button>
+  </main>
+
+  <script>
+    let count = 0;
+
+    const countElement = document.getElementById("count");
+    const countButton = document.getElementById("countButton");
+
+    countButton.addEventListener("click", () => {
+      count += 1;
+      countElement.textContent = count;
+    });
+  </script>
+</body>
+</html>
