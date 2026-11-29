@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Привет, пупсик 💕</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Comic+Neue:wght@700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #fbc2eb 100%);
+      font-family: 'Comic Neue', cursive;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: float 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.7; }
+      90% { opacity: 0.7; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 40px 50px;
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+      max-width: 90%;
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3rem;
+      color: #ff1493;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 0 #fff, 4px 4px 0 #ff69b4;
+    }
+
+    .subtitle {
+      font-size: 1.4rem;
+      color: #c71585;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 18px 40px;
+      font-size: 1.5rem;
+      font-family: 'Comic Neue', cursive;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(45deg, #ff1493, #ff69b4);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 20, 147, 0.5);
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 15px 35px rgba(255, 20, 147, 0.7);
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .status {
+      margin-top: 25px;
+      font-size: 1.2rem;
+      color: #ff1493;
+      min-height: 30px;
+    }
+
+    .emoji {
+      font-size: 4rem;
+      margin: 15px 0;
+      animation: bounce 1s infinite alternate;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-15px); }
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="container">
+    <div class="emoji">💋</div>
+    <h1>Привет, пупсик!</h1>
+    <p class="subtitle">Нажми кнопку... если осмелишься 😈</p>
+    
+    <button class="btn" id="playBtn" onclick="startHorror()">
+      Нажми на меня ❤️
+    </button>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <audio id="audio1" src="privet-pupsik.mp3" preload="auto"></audio>
+  <audio id="audio2" src="harold-screamer.mp3" preload="auto"></audio>
+
+  <script>
+    // Create floating hearts
+    const heartsContainer = document.getElementById('hearts');
+    const heartEmojis = ['💕', '💗', '💖', '💘', '💝', '❤️', '🩷'];
+    
+    for (let i = 0; i < 25; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (4 + Math.random() * 6) + 's';
+      heart.style.animationDelay = (Math.random() * 5) + 's';
+      heart.style.fontSize = (16 + Math.random() * 24) + 'px';
+      heartsContainer.appendChild(heart);
+    }
+
+    const audio1 = document.getElementById('audio1');
+    const audio2 = document.getElementById('audio2');
+    const status = document.getElementById('status');
+    const btn = document.getElementById('playBtn');
+    let playing = false;
+
+    function startHorror() {
+      if (playing) return;
+      playing = true;
+      
+      btn.textContent = 'Слушаю... 👂';
+      btn.disabled = true;
+      status.textContent = 'Привет, пупсик...';
+
+      // Play first sound
+      audio1.currentTime = 0;
+      audio1.play().then(() => {
+        // When first ends, play scream
+        audio1.onended = () => {
+          status.textContent = 'ААААААААА!!! 😱';
+          document.body.style.background = 'linear-gradient(135deg, #1a0000 0%, #4a0000 50%, #000000 100%)';
+          document.querySelector('.container').style.background = 'rgba(40, 0, 0, 0.9)';
+          document.querySelector('h1').style.color = '#ff0000';
+          document.querySelector('h1').textContent = 'АААААААА!!!';
+          document.querySelector('.subtitle').textContent = 'Ты нажал...';
+          document.querySelector('.emoji').textContent = '💀';
+          
+          audio2.currentTime = 0;
+          audio2.play().catch(e => console.log(e));
+          
+          audio2.onended = () => {
+            status.textContent = 'Всё. Ты предупреждён.';
+            btn.textContent = 'Ещё раз? 😈';
+            btn.disabled = false;
+            playing = false;
+            
+            // Reset after a bit
+            setTimeout(() => {
+              document.body.style.background = 'linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #fbc2eb 100%)';
+              document.querySelector('.container').style.background = 'rgba(255, 255, 255, 0.85)';
+              document.querySelector('h1').style.color = '#ff1493';
+              document.querySelector('h1').textContent = 'Привет, пупсик!';
+              document.querySelector('.subtitle').textContent = 'Нажми кнопку... если осмелишься 😈';
+              document.querySelector('.emoji').textContent = '💋';
+              status.textContent = '';
+            }, 2000);
+          };
+        };
+      }).catch(err => {
+        status.textContent = 'Браузер заблокировал автозапуск. Нажми ещё раз!';
+        btn.disabled = false;
+        playing = false;
+      });
+    }
+
+    // Try autoplay on load (may be blocked)
+    window.addEventListener('load', () => {
+      // Most browsers block autoplay, so we rely on the button
+    });
+  </script>
+</body>
+</html>
